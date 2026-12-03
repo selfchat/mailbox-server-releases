@@ -1,8 +1,8 @@
 name: Server release
 
-# The public download of selfchat-server (selfchat/server is private).
+# The public download of selfchat-server (selfchat/mailbox-server is private).
 #
-# selfchat/server's release workflow pushes a server-vX.Y.Z tag here for
+# selfchat/mailbox-server's release workflow pushes a server-vX.Y.Z tag here for
 # each of its vX.Y.Z tags. That push starts this workflow, which builds
 # that version from source and publishes:
 #
@@ -48,7 +48,7 @@ jobs:
             exit 1
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          # server-v0.15.0 here is v0.15.0 in selfchat/server.
+          # server-v0.15.0 here is v0.15.0 in selfchat/mailbox-server.
           echo "ref=refs/tags/${TAG#server-}" >> "$GITHUB_OUTPUT"
 
   # Static Linux binaries: musl, so they run on any distro, a Raspberry Pi
@@ -74,7 +74,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          repository: selfchat/server
+          repository: selfchat/mailbox-server
           ref: ${{ needs.version.outputs.ref }}
           ssh-key: ${{ secrets.SERVER_DEPLOY_KEY }}
           path: server
@@ -122,7 +122,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          repository: selfchat/server
+          repository: selfchat/mailbox-server
           ref: ${{ needs.version.outputs.ref }}
           ssh-key: ${{ secrets.SERVER_DEPLOY_KEY }}
           path: server
@@ -188,7 +188,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          repository: selfchat/server
+          repository: selfchat/mailbox-server
           ref: ${{ needs.version.outputs.ref }}
           ssh-key: ${{ secrets.SERVER_DEPLOY_KEY }}
           path: server
